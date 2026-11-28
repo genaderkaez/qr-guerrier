@@ -1,4 +1,12 @@
+import { BlobPreconditionFailedError } from '@vercel/blob';
 import { adminOk, json, readState, writeState } from './_data.js';
+
+function isPreconditionFailed(error) {
+  return error instanceof BlobPreconditionFailedError ||
+    error?.constructor?.name === 'BlobPreconditionFailedError' ||
+    error?.status === 412 ||
+    error?.statusCode === 412;
+}
 
 export default async function handler(req, res) {
   if (!adminOk(req)) return json(res, 401, { error: 'Ingresá la clave del encargado.' });
@@ -33,7 +41,7 @@ export default async function handler(req, res) {
           await writeState(state, etag);
           return json(res, 201, { ok: true, message: 'Trabajador guardado en la nómina.', person: { id: person.id, name: person.name, dni: person.dni, alias: person.alias } });
         } catch (error) {
-          if (error?.name !== 'BlobPreconditionFailedError' && error?.status !== 412) throw error;
+          if (!isPreconditionFailed(error)) throw error;
         }
       }
       return json(res, 409, { error: 'La nómina cambió al mismo tiempo. Actualizá e intentá de nuevo.' });
@@ -51,15 +59,22 @@ export default async function handler(req, res) {
             await writeState(state, etag);
             return json(res, 200, { ok: true });
           } catch (error) {
-            if (error?.name !== 'BlobPreconditionFailedError' && error?.status !== 412) throw error;
+            if (!isPreconditionFailed(error)) throw error;
           }
         }
         return json(res, 409, { error: 'La nómina cambió al mismo tiempo. Actualizá e intentá de nuevo.' });
       }
       if (req.body?.confirm !== 'FINALIZAR EVENTO') return json(res, 400, { error: 'Confirmación inválida.' });
-      const { etag } = await readState();
-      await writeState({ eventName: 'Evento activo', roster: [], reviews: [], updatedAt: null }, etag);
-      return json(res, 200, { ok: true });
+      for (let tries = 0; tries < 3; tries++) {
+        const { etag } = await readState();
+        try {
+          await writeState({ eventName: 'Evento activo', roster: [], reviews: [], updatedAt: null }, etag);
+          return json(res, 200, { ok: true });
+        } catch (error) {
+          if (!isPreconditionFailed(error)) throw error;
+        }
+      }
+      return json(res, 409, { error: 'La nómina cambió al mismo tiempo. Actualizá e intentá de nuevo.' });
     }
     return json(res, 405, { error: 'Método no permitido.' });
   } catch (error) {
