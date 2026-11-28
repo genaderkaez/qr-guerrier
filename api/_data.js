@@ -11,7 +11,7 @@ export function json(res, status, body) {
 
 export function adminOk(req) {
   const expected = process.env.GUERRIER_ADMIN_KEY || '';
-  const got = String(req.headers.authorization || '').replace(/^Bearer\\s+/i, '');
+  const got = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   return expected.length >= 20 && got.length === expected.length && timingSafeEqual(got, expected);
 }
 
@@ -22,7 +22,7 @@ function timingSafeEqual(a, b) {
 }
 
 export function normalizeName(value) {
-  return String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').trim().replace(/\\s+/g, ' ').toLowerCase();
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
 export async function readState() {
