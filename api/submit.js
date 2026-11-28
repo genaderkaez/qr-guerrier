@@ -8,7 +8,7 @@ export default async function handler(req, res) {
   const doc = String(dni || '').replace(/\D/g, '');
   const cleanAlias = String(alias || '').trim().toLowerCase();
   if (!/^[a-f0-9]{48}$/.test(cleanToken)) return json(res, 400, { error: 'El enlace personal no es válido.' });
-  if (!/^[0-9]{7,8}$/.test(doc) || cleanName.length < 3 || cleanName.length > 70 || !/^[a-z0-9.-]{6,30}$/.test(cleanAlias)) return json(res, 400, { error: 'Revisá nombre, DNI y formato del alias.' });
+  if (!/^[0-9]{7,8}$/.test(doc) || cleanName.length < 3 || cleanName.length > 70 || !/^[a-z0-9._-]{6,30}$/.test(cleanAlias)) return json(res, 400, { error: 'Revisá nombre, DNI y formato del alias.' });
   try {
     for (let tries = 0; tries < 3; tries++) {
       const { state, etag } = await readState();
