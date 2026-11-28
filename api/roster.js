@@ -45,6 +45,21 @@ export default async function handler(req, res) {
       return json(res, 409, { error: 'La nómina cambió al mismo tiempo. Actualizá e intentá de nuevo.' });
     }
     if (req.method === 'DELETE') {
+      if (req.body?.personId) {
+        const personId = String(req.body.personId);
+        for (let tries = 0; tries < 3; tries++) {
+          const { state, etag } = await readState();
+          const person = state.roster.find(p => p.id === personId);
+          if (!person) return json(res, 404, { error: 'La persona ya no está en esta nómina.' });
+          state.roster = state.roster.filter(p => p.id !== personId);
+          state.reviews = state.reviews.filter(review => review.personId !== personId);
+          try {
+            await writeState(state, etag);
+            return json(res, 200, { ok: true, message: `${person.name} se eliminó de la nómina. Su enlace personal ya no funciona.` });
+          } catch (e) { if (e?.name !== 'BlobPreconditionFailedError' && e?.status !== 412) throw e; }
+        }
+        return json(res, 409, { error: 'La nómina cambió al mismo tiempo. Actualizá e intentá de nuevo.' });
+      }
       if (req.body?.confirm !== 'FINALIZAR EVENTO') return json(res, 400, { error: 'Confirmación inválida.' });
       const { state, etag } = await readState();
       await writeState({ eventName: 'Evento activo', roster: [], reviews: [], updatedAt: null }, etag);
