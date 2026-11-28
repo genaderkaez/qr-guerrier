@@ -1,56 +1,164 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10271f">
-<title>Guerrier · Alias de pago</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10271f">
+<title>Guerrier · Nómina del evento</title>
 <style>
-:root{--ink:#19362d;--green:#126b59;--dark:#10271f;--line:#dce7e0;--muted:#65786d;--bg:#f3f6f3;--blue:#37aeb0;--red:#97473b;--amber:#865d18}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}button,input{font:inherit}button{border:1px solid #cbd9d0;background:#fff;color:var(--ink);border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer}button:hover{background:#edf4ef}button:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#0c5345}.hidden{display:none!important}header{background:var(--dark);color:white;padding:17px max(18px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:3px;font-size:20px}.brand small{display:block;font-size:9px;letter-spacing:5px;color:#a7c2b1}.pill{border:1px solid #557567;color:#d2e1d7;border-radius:99px;padding:5px 11px;font-size:12px}main{max-width:1050px;margin:32px auto;padding:0 18px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#4f7a65}h1{font-size:clamp(28px,4vw,38px);line-height:1.16;letter-spacing:-.8px;margin:5px 0 10px}h2{font-size:21px;line-height:1.25;margin:0 0 7px}p{margin:0 0 14px}.muted,.hint{color:var(--muted)}.hint{font-size:13px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;margin:18px 0;box-shadow:0 6px 20px #17362d08}.head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}.head p{margin:0}.row{display:flex;gap:12px}.row>*{flex:1}.field{margin:15px 0}label{display:block;font-size:14px;font-weight:750;margin-bottom:6px}input{width:100%;border:1px solid #cbd9d0;border-radius:9px;padding:12px;background:#fff;color:var(--ink)}input:focus{outline:2px solid #75ad8c;outline-offset:1px}.actions,.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.stat{background:#edf3ee;padding:10px 14px;border-radius:9px;font-size:13px}.stat b{font-size:20px;margin-right:7px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;white-space:nowrap}th,td{padding:12px 9px;border-bottom:1px solid #e5ece7}th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#6c7e72}.badge{display:inline-block;padding:4px 8px;border-radius:6px;background:#fcf0d9;color:#805f23;font-size:12px;font-weight:700}.badge.good{background:#e4f2e8;color:#347453}.badge.gray{background:#edf0ee;color:#6c7870}.info{background:#eaf2eb;border-radius:10px;padding:14px 16px;font-size:14px;margin:14px 0}.warn{background:#fff5df;color:#634917;border:1px solid #efdfb7}.empty{text-align:center;padding:24px;color:var(--muted)}.login{max-width:470px;margin:7vh auto}.worker{max-width:540px;margin:6vh auto}.actions{justify-content:flex-end;margin-top:18px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#153d2c;color:white;padding:12px 18px;border-radius:9px;max-width:92vw;z-index:5;font-size:14px}.link{font-size:13px;overflow-wrap:anywhere;color:#426c58}.modal{position:fixed;inset:0;background:#0a211be0;z-index:5;display:grid;place-items:center;padding:16px}.modal .card{width:min(540px,100%);margin:0}.video{width:100%;max-height:260px;background:#172820;border-radius:10px;margin-top:12px}.secure{display:flex;gap:10px;align-items:flex-start;font-size:13px}.secure i{font-style:normal;font-weight:900;color:var(--green)}footer{text-align:center;color:#77877d;padding:10px 20px 28px;font-size:12px}@media(max-width:650px){main{margin:23px auto;padding:0 13px}.card{padding:17px}.head{align-items:flex-start;flex-direction:column}.row{display:block}.toolbar button{flex:1}header{padding:15px 17px}}
+:root{--ink:#19362d;--green:#126b59;--dark:#10271f;--line:#dce7e0;--muted:#65786d;--bg:#f3f6f3;--red:#97473b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+button,input{font:inherit}
+button{border:1px solid #cbd9d0;background:#fff;color:var(--ink);border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ef}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--green);border-color:var(--green);color:#fff}
+.primary:hover{background:#0c5345}
+.hidden{display:none!important}
+header{background:var(--dark);color:#fff;padding:17px max(18px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:3px;font-size:20px}
+.brand small{display:block;font-size:9px;letter-spacing:5px;color:#a7c2b1}
+.pill{border:1px solid #557567;color:#d2e1d7;border-radius:99px;padding:5px 11px;font-size:12px}
+main{max-width:1050px;margin:32px auto;padding:0 18px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#4f7a65}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.16;letter-spacing:-.8px;margin:5px 0 10px}
+h2{font-size:21px;line-height:1.25;margin:0 0 7px}
+p{margin:0 0 14px}
+.muted,.hint{color:var(--muted)}
+.hint{font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;margin:18px 0;box-shadow:0 6px 20px #17362d08}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.head p{margin:0}
+.field{margin:15px 0}
+label{display:block;font-size:14px;font-weight:750;margin-bottom:6px}
+input{width:100%;border:1px solid #cbd9d0;border-radius:9px;padding:12px;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid #75ad8c;outline-offset:1px}
+.grid{display:grid;grid-template-columns:2fr 1fr 2fr;gap:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.stat{background:#edf3ee;padding:10px 14px;border-radius:9px;font-size:13px}
+.stat b{font-size:20px;margin-right:7px}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;white-space:nowrap}
+th,td{padding:12px 9px;border-bottom:1px solid #e5ece7}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:#6c7e72}
+.actions,.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.actions{justify-content:flex-end;margin-top:18px}
+.danger{border-color:#e1c6c1;color:var(--red)}
+.danger:hover{background:#fff3f0}
+.info{background:#eaf2eb;border-radius:10px;padding:14px 16px;font-size:14px;margin:14px 0}
+.warn{background:#fff5df;color:#634917;border:1px solid #efdfb7}
+.empty{text-align:center;padding:24px;color:var(--muted)}
+.login{max-width:470px;margin:7vh auto}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#153d2c;color:#fff;padding:12px 18px;border-radius:9px;max-width:92vw;z-index:5;font-size:14px}
+footer{text-align:center;color:#77877d;padding:10px 20px 28px;font-size:12px}
+@media(max-width:650px){main{margin:23px auto;padding:0 13px}.card{padding:17px}.head{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}header{padding:15px 17px}}
 </style>
-<style>.danger{border-color:#e1c6c1;color:#97473b}.danger:hover{background:#fff3f0}</style>
 </head>
 <body>
-<header><div class="brand">GUERRIER<small>SEGURIDAD</small></div><span class="pill">Alias de pago · por evento</span></header>
+<header><div class="brand">GUERRIER<small>SEGURIDAD</small></div><span class="pill">Nómina del evento</span></header>
 <main>
-<section id="login" class="login hidden"><div class="card"><div class="eyebrow">Acceso del encargado</div><h1>Administrar evento</h1><p class="muted">Ingresá la clave privada que recibió la persona responsable.</p><form id="login-form"><div class="field"><label for="admin-key">Clave del encargado</label><input id="admin-key" type="password" required autocomplete="current-password" placeholder="Clave privada"></div><button class="primary" style="width:100%">Entrar</button></form><p id="login-error" class="hint" style="margin-top:12px"></p></div><div class="info warn"><b>Acceso restringido.</b> No compartas esta clave con los trabajadores. Ellos reciben un enlace personal de un solo uso.</div></section>
-<section id="admin" class="hidden"><div class="head"><div><div class="eyebrow">Control del encargado</div><h1>Alias de pago del evento</h1><p class="muted">Escaneá el DNI en persona. Cada trabajador recibe un enlace personal para cargar su alias una sola vez.</p></div><div class="toolbar"><button id="refresh">Actualizar</button><button id="logout">Salir</button></div></div>
-<div class="card"><div class="head"><div><h2>Agregar trabajador</h2><p class="hint">El encargado verifica el DNI presencialmente y carga nombre y documento.</p></div><button id="open-scan" class="primary">Escanear DNI</button></div><p class="hint" id="scan-status" aria-live="polite"></p><div class="actions"><button id="manual-scan">Ingresar datos manualmente</button></div></div>
-<div class="card"><div class="head"><div><h2>Nómina</h2><p class="hint">El DNI solo lo ve el encargado. Cada enlace personal vence a las 12 horas y se usa una vez.</p><p class="hint">Descargá el CSV cuando todos terminen de cargar y antes de finalizar el evento.</p></div><button id="export">Descargar para Excel</button></div><div id="stats" class="stats"></div><div class="table-wrap" id="roster"></div></div>
-<div class="card"><div class="head"><div><h2>En revisión</h2><p class="hint">Los datos que no coinciden no reemplazan el alias del trabajador.</p></div></div><div class="table-wrap" id="reviews"></div></div>
-<div class="info secure"><i>✓</i><div><b>Uso recomendado:</b> verificá a la persona con su DNI en el lugar, escanealo y mostrá su enlace personal para que lo use en el momento. El enlace general por sí solo no habilita a cargar un alias.</div></div>
-<div class="actions"><button id="finish-event" class="danger">Finalizar evento y borrar nómina</button></div></section>
-<section id="worker" class="worker hidden"><div class="card"><div class="eyebrow">Carga personal · un solo uso</div><h1>Confirmá tus datos y tu alias</h1><p class="muted">Completá los datos igual que figuran en tu DNI. Si coinciden con el registro presencial, el alias se guarda en la nómina.</p><form id="worker-form"><div class="field"><label for="worker-name">Nombre y apellido</label><input id="worker-name" required maxlength="70" autocomplete="name" placeholder="Como figura en tu DNI"></div><div class="field"><label for="worker-dni">DNI</label><input id="worker-dni" required inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" placeholder="Solo números"></div><div class="field"><label for="worker-alias">Alias de pago</label><input id="worker-alias" required minlength="6" maxlength="30" pattern="[A-Za-z0-9._\-]{6,30}" autocomplete="off" placeholder="Ej.: nombre.apellido"></div><p class="hint">Nunca ingreses claves bancarias, códigos de seguridad ni números completos de tarjeta.</p><button type="submit" class="primary" style="width:100%">Enviar alias una vez</button></form><div id="worker-result"></div></div><p class="hint" style="text-align:center">Si tus datos no coinciden o el enlace ya se usó, hablá con el encargado.</p></section>
-<section id="no-invite" class="worker hidden"><div class="card"><div class="eyebrow">Carga de alias</div><h1>Necesitás tu enlace personal</h1><p class="muted">El encargado te lo entrega después de verificar tu DNI presencialmente. El enlace de esta página no permite enviar alias por sí solo.</p></div></section>
-</main><footer>Guerrier Seguridad · Herramienta para registrar alias del evento</footer>
-<div id="scan-modal" class="modal hidden"><div class="card"><div class="head"><div><div class="eyebrow">Alta de trabajador</div><h2>Escanear DNI</h2><p class="hint">Verificá físicamente el documento antes de agregar a la nómina.</p></div><button id="close-scan">Cerrar</button></div><div class="toolbar"><button id="camera">Abrir cámara</button><button id="demo-fill">Completar manualmente</button></div><video id="camera-view" class="video hidden" autoplay playsinline></video><p id="camera-note" class="hint" aria-live="polite"></p><form id="scan-form"><div class="field"><label for="scan-name">Nombre y apellido</label><input id="scan-name" required maxlength="70" placeholder="Como figura en el DNI"></div><div class="field"><label for="scan-dni">Número de DNI</label><input id="scan-dni" required inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" placeholder="7 u 8 números"></div><button class="primary" style="width:100%">Agregar y generar enlace personal</button></form><p class="hint" style="margin:12px 0 0">Si la cámara no reconoce el documento, ingresá los datos manualmente y confirmalos con la persona.</p></div></div>
-<div id="invite-modal" class="modal hidden"><div class="card"><div class="eyebrow">Enlace personal generado</div><h2 id="invite-title">Listo para compartir</h2><p class="muted">Mostrá este QR a la persona que acabás de verificar para que lo escanee con su teléfono.</p><div id="qr-loading" class="info">Preparando QR privado…</div><div id="qr-error" class="info warn hidden">No se pudo generar el QR. Copiá el enlace individual de abajo.</div><div style="display:grid;place-items:center;margin:12px 0"><img id="invite-qr" class="hidden" width="220" height="220" alt="QR de acceso personal para este trabajador" style="background:white;border:1px solid #dce7e0;border-radius:12px;padding:10px"></div><div class="field"><label for="invite-url">Enlace personal · un solo uso, vence en 12 horas</label><input id="invite-url" readonly></div><div class="actions"><button id="close-invite">Cerrar</button><button class="primary" id="copy-invite">Copiar enlace</button></div><div class="info warn">El enlace y el QR son una autorización temporal. Entregalos solo al trabajador presente.</div></div></div>
+<section id="login" class="login hidden">
+  <div class="card">
+    <div class="eyebrow">Acceso del encargado</div>
+    <h1>Administrar nómina</h1>
+    <p class="muted">Ingresá la clave privada para cargar y administrar los datos del evento.</p>
+    <form id="login-form">
+      <div class="field"><label for="admin-key">Clave del encargado</label><input id="admin-key" type="password" required autocomplete="current-password" placeholder="Clave privada"></div>
+      <button class="primary" style="width:100%">Entrar</button>
+    </form>
+    <p id="login-error" class="hint" style="margin-top:12px"></p>
+  </div>
+  <div class="info warn"><b>Acceso restringido.</b> Solo el encargado debe usar esta clave.</div>
+</section>
+
+<section id="admin" class="hidden">
+  <div class="head">
+    <div><div class="eyebrow">Control del encargado</div><h1>Nómina del evento</h1><p class="muted">Cargá los datos que te entrega cada trabajador. Se guardan directamente en la nómina.</p></div>
+    <div class="toolbar"><button id="refresh">Actualizar</button><button id="logout">Salir</button></div>
+  </div>
+
+  <div class="card">
+    <div class="eyebrow">Carga manual</div>
+    <h2>Agregar trabajador</h2>
+    <p class="hint">Ingresá nombre, DNI y alias de pago en un solo paso.</p>
+    <form id="worker-form">
+      <div class="grid">
+        <div class="field"><label for="worker-name">Nombre y apellido</label><input id="worker-name" required maxlength="70" autocomplete="name" placeholder="Nombre completo"></div>
+        <div class="field"><label for="worker-dni">DNI</label><input id="worker-dni" required inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" placeholder="7 u 8 números"></div>
+        <div class="field"><label for="worker-alias">Alias de pago</label><input id="worker-alias" required minlength="6" maxlength="30" pattern="[A-Za-z0-9._-]{6,30}" autocomplete="off" placeholder="Ej.: nombre.apellido"></div>
+      </div>
+      <p class="hint">No ingreses claves bancarias, códigos de seguridad ni números de tarjeta.</p>
+      <div class="actions"><button id="save-worker" class="primary">Guardar en la nómina</button></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="head">
+      <div><h2>Trabajadores cargados</h2><p class="hint">Copiá el alias desde la tabla y descargá una copia para Excel cuando la necesites.</p></div>
+      <button id="export">Descargar para Excel</button>
+    </div>
+    <div id="stats" class="stats"></div>
+    <div class="table-wrap" id="roster"></div>
+  </div>
+
+  <div class="actions"><button id="finish-event" class="danger">Finalizar evento y borrar nómina</button></div>
+</section>
+</main>
+<footer>Guerrier Seguridad · Nómina de pagos por evento</footer>
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <script>
-const $=id=>document.getElementById(id), INVITE=new URLSearchParams(location.search).get('invite'), KEY='guerrier-admin-key';let adminKey=sessionStorage.getItem(KEY)||'',cameraStream=null,scanLoop=false,toastTimer;
-function say(s){$('toast').textContent=s;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),4000)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function normalizeName(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLowerCase()}
-async function api(path,opts={}){const r=await fetch(path,{...opts,headers:{'Content-Type':'application/json',...(adminKey?{Authorization:'Bearer '+adminKey}:{}),...(opts.headers||{})},cache:'no-store'});let body={};try{body=await r.json()}catch{}if(!r.ok)throw new Error(body.error||'Ocurrió un error.');return body}
-function show(id){for(const v of ['login','admin','worker','no-invite'])$(v).classList.toggle('hidden',v!==id)}
-function normalizeDoc(s){return String(s||'').replace(/\D/g,'')}
-function render(data){const list=data.roster||[],reviews=data.reviews||[],received=list.filter(p=>p.status==='recibido').length,review=list.filter(p=>p.status==='revision').length;$('stats').innerHTML=`<div class="stat"><b>${list.length}</b>en nómina</div><div class="stat"><b>${received}</b>alias recibidos</div><div class="stat"><b>${list.length-received-review}</b>pendientes</div><div class="stat"><b>${review}</b>en revisión</div>`;
-$('roster').innerHTML=list.length?`<table><thead><tr><th>Nombre</th><th>DNI</th><th>Alias</th><th>Estado</th><th>Enlace</th><th></th></tr></thead><tbody>${list.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.dni)}</td><td>${p.alias?`${esc(p.alias)} <button data-copy-alias="${esc(p.alias)}">Copiar alias</button>`:'—'}</td><td><span class="badge ${p.status==='recibido'?'good':p.status==='revision'?'':'gray'}">${p.status==='recibido'?'Alias recibido':p.status==='revision'?'En revisión':'Falta alias'}</span></td><td>${p.status==='pendiente'&&p.inviteToken&&Date.now()<Date.parse(p.inviteExpiresAt)?`<button data-copy="${esc(p.inviteToken)}">Copiar enlace personal</button>`:'—'}</td><td><button class="danger" data-delete="${esc(p.id)}" data-name="${esc(p.name)}">Eliminar</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Todavía no hay personas en la nómina de este evento.</div>';
-$('reviews').innerHTML=reviews.length?`<table><thead><tr><th>Nombre ingresado</th><th>DNI</th><th>Alias enviado</th><th>Motivo</th><th>Estado</th></tr></thead><tbody>${reviews.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.dni)}</td><td>${esc(r.alias)}</td><td>${esc(r.reason)}</td><td>${r.resolvedAt?'Resuelto':r.personId?`<button data-resolve="${esc(r.personId)}">Verificar y cargar alias</button>`:'Revisar manualmente'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No hay casos para revisar.</div>';}
-async function loadRoster(){try{const d=await api('/api/roster');render(d);show('admin');$('login-error').textContent=''}catch(e){if(e.message.includes('clave')){adminKey='';sessionStorage.removeItem(KEY);show('login');$('login-error').textContent=e.message}else say(e.message)}}
-$('login-form').onsubmit=async e=>{e.preventDefault();adminKey=$('admin-key').value;sessionStorage.setItem(KEY,adminKey);await loadRoster()};$('refresh').onclick=loadRoster;$('logout').onclick=()=>{adminKey='';sessionStorage.removeItem(KEY);show('login')};
-function openScan(){ $('scan-form').reset();$('camera-note').textContent='';$('scan-modal').classList.remove('hidden') }function closeScan(){stopCamera();$('scan-modal').classList.add('hidden')}
-$('open-scan').onclick=openScan;$('manual-scan').onclick=openScan;$('close-scan').onclick=closeScan;
-function parseDniPayload(raw){const parts=String(raw).split('@');if(parts.length===8||parts.length===9)return{name:(parts[2]+' '+parts[1]).trim(),dni:normalizeDoc(parts[4])};if(parts.length===16||parts.length===17)return{name:(parts[5]+' '+parts[4]).trim(),dni:normalizeDoc(parts[1])};try{const x=JSON.parse(raw),dni=normalizeDoc(x.dni||x.documentNumber||x.documento||x.numeroDocumento||''),name=[x.givenNames||x.nombres||x.name,x.surname||x.apellido].filter(Boolean).join(' ').trim();if(dni&&name)return{name,dni}}catch{}return null}
-async function startCamera(){if(!navigator.mediaDevices?.getUserMedia||!('BarcodeDetector'in window)){$('camera-note').textContent='Este navegador no admite lectura de códigos por cámara. Ingresá los datos manualmente.';return}try{const supported=await BarcodeDetector.getSupportedFormats(),formats=['pdf417','qr_code'].filter(f=>supported.includes(f));if(!formats.length){$('camera-note').textContent='La cámara no reconoce PDF417 ni QR en este teléfono. Ingresá los datos manualmente.';return}const detector=new BarcodeDetector({formats});cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('camera-view').srcObject=cameraStream;$('camera-view').classList.remove('hidden');$('camera-note').textContent='Apuntá al código del DNI y mantenelo enfocado.';scanLoop=true;const tick=async()=>{if(!scanLoop)return;try{const codes=await detector.detect($('camera-view'));if(codes.length){const p=parseDniPayload(codes[0].rawValue);if(p&&/^[0-9]{7,8}$/.test(p.dni)&&p.name){$('scan-name').value=p.name;$('scan-dni').value=p.dni;$('camera-note').textContent='Lectura completa. Confirmá el nombre y DNI mirando el documento.';stopCamera();return}$('camera-note').textContent='Se leyó el código pero no se entendió el formato. Completá manualmente.';stopCamera();return}}catch{}if(scanLoop)setTimeout(tick,250)};tick()}catch{$('camera-note').textContent='No se pudo abrir la cámara. Revisá el permiso o ingresá los datos manualmente.';stopCamera()}}
-function stopCamera(){scanLoop=false;if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}$('camera-view').srcObject=null;$('camera-view').classList.add('hidden')}$('camera').onclick=startCamera;$('demo-fill').onclick=()=>{$('scan-name').value='Persona de prueba';$('scan-dni').value='27123456'};
-window.addEventListener('pagehide',stopCamera);
-$('scan-form').onsubmit=async e=>{e.preventDefault();stopCamera();try{const out=await api('/api/roster',{method:'POST',body:JSON.stringify({name:$('scan-name').value.trim(),dni:normalizeDoc($('scan-dni').value)})});closeScan();const url=out.person.inviteUrl,token=out.person.inviteToken;$('invite-title').textContent='Enlace listo para '+out.person.name;$('invite-url').value=url;$('invite-url').dataset.token=token;$('invite-qr').classList.add('hidden');$('qr-error').classList.add('hidden');$('qr-loading').classList.remove('hidden');$('invite-modal').classList.remove('hidden');try{const qr=await api('/api/qr',{method:'POST',body:JSON.stringify({token})});$('invite-qr').src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(qr.svg);$('invite-qr').classList.remove('hidden');$('qr-loading').classList.add('hidden')}catch{$('qr-loading').classList.add('hidden');$('qr-error').classList.remove('hidden')}await loadRoster()}catch(err){say(err.message)}};
-$('close-invite').onclick=()=>$('invite-modal').classList.add('hidden');$('copy-invite').onclick=async()=>{try{await navigator.clipboard.writeText($('invite-url').value);say('Enlace personal copiado.')}catch{$('invite-url').select();document.execCommand('copy');say('Enlace personal copiado.')}};
-$('roster').onclick=async e=>{const deleteButton=e.target.closest('[data-delete]');if(deleteButton){const name=deleteButton.dataset.name;if(!confirm(`¿Eliminar a ${name} de la nómina? Se borrarán su DNI, alias y revisiones asociadas; su enlace personal dejará de funcionar. Esta acción no se puede deshacer.`))return;try{const out=await api('/api/roster',{method:'DELETE',body:JSON.stringify({personId:deleteButton.dataset.delete})});say(out.message);await loadRoster()}catch(err){say(err.message)}return}const aliasButton=e.target.closest('[data-copy-alias]');if(aliasButton){try{await navigator.clipboard.writeText(aliasButton.dataset.copyAlias);say('Alias copiado.')}catch{say('Alias: '+aliasButton.dataset.copyAlias)}return}const b=e.target.closest('[data-copy]');if(!b)return;const token=b.dataset.copy,url=location.origin+'/?invite='+encodeURIComponent(token);try{await navigator.clipboard.writeText(url);say('Enlace personal copiado.')}catch{say(url)}};
-$('reviews').onclick=async e=>{const b=e.target.closest('[data-resolve]');if(!b)return;const alias=prompt('Confirmá el alias directamente con el trabajador que verificaste en persona. No uses un alias que te hayan dictado terceros.');if(!alias)return;const confirmed=confirm('¿Verificaste que la persona presente es la que figura en la nómina y confirmó este alias?');if(!confirmed)return;try{const out=await api('/api/roster',{method:'POST',body:JSON.stringify({action:'resolve-review',personId:b.dataset.resolve,alias})});say(out.message);await loadRoster()}catch(err){say(err.message)}};
-$('export').onclick=async()=>{try{const d=await api('/api/roster'),rows=[['Nombre','DNI','Alias','Estado'],...d.roster.map(p=>[p.name,p.dni,p.alias||'',p.status==='recibido'?'Alias recibido':p.status==='revision'?'En revisión':'Pendiente'])],csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='guerrier-alias-evento.csv';a.click();URL.revokeObjectURL(a.href);say('Archivo para Excel descargado.')}catch(e){say(e.message)}};
-$('finish-event').onclick=async()=>{if(!confirm('¿Finalizar el evento y borrar la nómina, DNI, alias y revisiones guardadas? Descargá primero el archivo si lo necesitás.'))return;try{await api('/api/roster',{method:'DELETE',body:JSON.stringify({confirm:'FINALIZAR EVENTO'})});await loadRoster();say('Evento finalizado. Se borró la nómina.')}catch(e){say(e.message)}};
-async function initWorker(){show('worker');$('worker-form').onsubmit=async e=>{e.preventDefault();const token=INVITE,name=$('worker-name').value.trim(),dni=normalizeDoc($('worker-dni').value),alias=$('worker-alias').value.trim().toLowerCase();const form=$('worker-form'),result=$('worker-result'),btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='Enviando…';result.innerHTML='';try{const out=await api('/api/submit',{method:'POST',body:JSON.stringify({token,name,dni,alias})});form.classList.add('hidden');result.innerHTML=`<div class="info"><b>${esc(out.message)}</b><br>${out.message.includes('revisión')?'Avisale al encargado para corregirlo.':'Gracias. El alias quedó asociado a la nómina.'}</div>`}catch(err){result.innerHTML=`<div class="info warn" role="alert"><b>No se pudo enviar.</b><br>${esc(err.message)} Si el problema continúa, avisale al encargado.</div>`;btn.disabled=false;btn.textContent='Enviar alias una vez'}}}
-if(INVITE){if(/^[a-f0-9]{48}$/.test(INVITE))initWorker();else show('no-invite')}else if(adminKey){show('admin');loadRoster()}else show('login');
+const $=id=>document.getElementById(id), KEY='guerrier-admin-key';
+let adminKey=sessionStorage.getItem(KEY)||'',toastTimer;
+function say(message){$('toast').textContent=message;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),4000)}
+function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function normalizeDoc(value){return String(value||'').replace(/[^0-9]/g,'')}
+async function api(path,options={}){const response=await fetch(path,{...options,headers:{'Content-Type':'application/json',...(adminKey?{Authorization:'Bearer '+adminKey}:{}),...(options.headers||{})},cache:'no-store'});let body={};try{body=await response.json()}catch{}if(!response.ok)throw new Error(body.error||'Ocurrió un error.');return body}
+function show(section){$('login').classList.toggle('hidden',section!=='login');$('admin').classList.toggle('hidden',section!=='admin')}
+function render(data){
+  const list=data.roster||[];
+  $('stats').innerHTML='<div class="stat"><b>'+list.length+'</b> en nómina</div><div class="stat"><b>'+list.filter(person=>person.alias).length+'</b> alias cargados</div>';
+  $('roster').innerHTML=list.length
+    ?'<table><thead><tr><th>Nombre y apellido</th><th>DNI</th><th>Alias</th><th></th></tr></thead><tbody>'+list.map(person=>'<tr><td>'+esc(person.name)+'</td><td>'+esc(person.dni)+'</td><td>'+esc(person.alias||'—')+(person.alias?' <button data-copy-alias="'+esc(person.alias)+'">Copiar alias</button>':'')+'</td><td><button class="danger" data-delete="'+esc(person.id)+'" data-name="'+esc(person.name)+'">Eliminar</button></td></tr>').join('')+'</tbody></table>'
+    :'<div class="empty">Todavía no hay trabajadores en la nómina de este evento.</div>';
+}
+async function loadRoster(){try{const data=await api('/api/roster');render(data);show('admin');$('login-error').textContent=''}catch(error){if(error.message.includes('clave')){adminKey='';sessionStorage.removeItem(KEY);show('login');$('login-error').textContent=error.message}else say(error.message)}}
+$('login-form').onsubmit=async event=>{event.preventDefault();adminKey=$('admin-key').value;sessionStorage.setItem(KEY,adminKey);await loadRoster()};
+$('refresh').onclick=loadRoster;
+$('logout').onclick=()=>{adminKey='';sessionStorage.removeItem(KEY);show('login')};
+$('worker-form').onsubmit=async event=>{
+  event.preventDefault();
+  const button=$('save-worker'),name=$('worker-name').value.trim(),dni=normalizeDoc($('worker-dni').value),alias=$('worker-alias').value.trim().toLowerCase();
+  button.disabled=true;button.textContent='Guardando…';
+  try{await api('/api/roster',{method:'POST',body:JSON.stringify({name,dni,alias})});$('worker-form').reset();await loadRoster();say('Trabajador guardado en la nómina.')}
+  catch(error){say(error.message)}
+  finally{button.disabled=false;button.textContent='Guardar en la nómina'}
+};
+$('roster').onclick=async event=>{
+  const deleteButton=event.target.closest('[data-delete]');
+  if(deleteButton){
+    if(!confirm('¿Eliminar a '+deleteButton.dataset.name+' de la nómina? Se borrarán sus datos de este evento. Esta acción no se puede deshacer.'))return;
+    try{await api('/api/roster',{method:'DELETE',body:JSON.stringify({personId:deleteButton.dataset.delete})});await loadRoster();say('Trabajador eliminado de la nómina.')}
+    catch(error){say(error.message)}
+    return;
+  }
+  const aliasButton=event.target.closest('[data-copy-alias]');
+  if(aliasButton){try{await navigator.clipboard.writeText(aliasButton.dataset.copyAlias);say('Alias copiado.')}catch{say('No se pudo copiar; el alias sigue visible en la tabla.')}}
+};
+$('export').onclick=async()=>{
+  try{
+    const data=await api('/api/roster'),rows=[['Nombre y apellido','DNI','Alias'],...data.roster.map(person=>[person.name,person.dni,person.alias||''])];
+    const csv='\uFEFF'+rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+    link.href=url;link.download='guerrier-nomina-evento.csv';link.click();URL.revokeObjectURL(url);say('Archivo para Excel descargado.');
+  }catch(error){say(error.message)}
+};
+$('finish-event').onclick=async()=>{
+  if(!confirm('¿Finalizar el evento y borrar toda la nómina guardada? Descargá antes el archivo si necesitás conservarla.'))return;
+  try{await api('/api/roster',{method:'DELETE',body:JSON.stringify({confirm:'FINALIZAR EVENTO'})});await loadRoster();say('Evento finalizado. Se borró la nómina.')}
+  catch(error){say(error.message)}
+};
+if(adminKey){show('admin');loadRoster()}else show('login');
 </script>
-</body></html>
-
+</body>
+</html>
