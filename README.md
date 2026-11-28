@@ -6,10 +6,10 @@ Aplicación web para reducir demoras y errores al reunir alias de pago de trabaj
 
 1. El encargado abre `https://qr-guerrier.vercel.app/` e ingresa su clave privada.
 2. Verifica presencialmente el DNI de cada trabajador y lo escanea, o carga nombre y DNI manualmente.
-3. La aplicación agrega a la persona a la nómina y genera un enlace personal de un solo uso, válido durante 12 horas.
+3. La aplicación agrega a la persona a la nómina y muestra un QR privado con su enlace personal de un solo uso, válido durante 12 horas. También permite copiar el enlace.
 4. El trabajador abre ese enlace y escribe nombre, DNI y alias. Solo se asocia el alias si los datos coinciden con la nómina del evento.
 5. Si los datos no coinciden, el envío queda en revisión. El encargado puede comprobar la identidad presencialmente y guardar el alias correcto.
-6. El encargado descarga un CSV compatible con Excel. Al cerrar el evento, puede borrar la nómina y sus revisiones.
+6. El encargado descarga un CSV compatible con Excel cuando todos terminaron de cargar. Al cerrar el evento, puede borrar la nómina y sus revisiones.
 
 ## Acceso y datos
 
@@ -28,5 +28,5 @@ La aplicación nunca pide claves bancarias, códigos de seguridad ni números co
 
 ## Publicación
 
-El repositorio está vinculado a Vercel. Cada cambio en `main` crea una nueva publicación; la carpeta estática publicada es `dist` y las funciones de servidor están en `api/`.
+El repositorio está vinculado a Vercel. Cada cambio en `main` crea una nueva publicación; la carpeta estática publicada es `dist` y las funciones de servidor están en `api/`. El QR se genera en la propia aplicación, sin enviar el enlace a un servicio externo.
 
