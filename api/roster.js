@@ -1,8 +1,10 @@
 import { BlobPreconditionFailedError } from '@vercel/blob';
 import { adminOk, json, readState, writeState } from './_data.js';
 
+const MAX_WRITE_ATTEMPTS = 10;
+
 function retryDelay(attempt) {
-  return new Promise(resolve => setTimeout(resolve, Math.min(100 * (attempt + 1), 600)));
+  return new Promise(resolve => setTimeout(resolve, Math.min(150 * (attempt + 1), 1000)));
 }
 
 function isPreconditionFailed(error) {
@@ -31,7 +33,7 @@ export default async function handler(req, res) {
       if (!/^[0-9]{7,8}$/.test(doc) || cleanName.length < 3 || cleanName.length > 70 || !/^[a-z0-9._-]{6,30}$/.test(cleanAlias)) {
         return json(res, 400, { error: 'Revisá el nombre, el DNI y el alias.' });
       }
-      for (let tries = 0; tries < 6; tries++) {
+      for (let tries = 0; tries < MAX_WRITE_ATTEMPTS; tries++) {
         const { state, etag } = await readState();
         state.roster ||= [];
         if (state.roster.some(person => person.dni === doc)) {
@@ -46,6 +48,7 @@ export default async function handler(req, res) {
           return json(res, 201, { ok: true, message: 'Trabajador guardado en la nómina.', person: { id: person.id, name: person.name, dni: person.dni, alias: person.alias, paid: false, paidAt: null } });
         } catch (error) {
           if (!isPreconditionFailed(error)) throw error;
+          console.warn('roster conditional write conflict', { method: req.method, attempt: tries + 1 });
           await retryDelay(tries);
         }
       }
@@ -57,7 +60,7 @@ export default async function handler(req, res) {
       if (!personId || typeof paid !== 'boolean') {
         return json(res, 400, { error: 'No se pudo actualizar el estado de pago.' });
       }
-      for (let tries = 0; tries < 6; tries++) {
+      for (let tries = 0; tries < MAX_WRITE_ATTEMPTS; tries++) {
         const { state, etag } = await readState();
         const person = (state.roster || []).find(item => item.id === personId);
         if (!person) return json(res, 404, { error: 'La persona ya no está en esta nómina.' });
@@ -68,6 +71,7 @@ export default async function handler(req, res) {
           return json(res, 200, { ok: true, personId, paid: person.paid, paidAt: person.paidAt });
         } catch (error) {
           if (!isPreconditionFailed(error)) throw error;
+          console.warn('roster conditional write conflict', { method: req.method, attempt: tries + 1 });
           await retryDelay(tries);
         }
       }
@@ -76,7 +80,7 @@ export default async function handler(req, res) {
     if (req.method === 'DELETE') {
       if (req.body?.personId) {
         const personId = String(req.body.personId);
-        for (let tries = 0; tries < 6; tries++) {
+        for (let tries = 0; tries < MAX_WRITE_ATTEMPTS; tries++) {
           const { state, etag } = await readState();
           const person = (state.roster || []).find(item => item.id === personId);
           if (!person) return json(res, 404, { error: 'La persona ya no está en esta nómina.' });
@@ -87,19 +91,21 @@ export default async function handler(req, res) {
             return json(res, 200, { ok: true });
           } catch (error) {
             if (!isPreconditionFailed(error)) throw error;
+          console.warn('roster conditional write conflict', { method: req.method, attempt: tries + 1 });
           await retryDelay(tries);
           }
         }
         return json(res, 409, { error: 'La nómina cambió al mismo tiempo. Actualizá e intentá de nuevo.' });
       }
       if (req.body?.confirm !== 'FINALIZAR EVENTO') return json(res, 400, { error: 'Confirmación inválida.' });
-      for (let tries = 0; tries < 6; tries++) {
+      for (let tries = 0; tries < MAX_WRITE_ATTEMPTS; tries++) {
         const { etag } = await readState();
         try {
           await writeState({ eventName: 'Evento activo', roster: [], reviews: [], updatedAt: null }, etag);
           return json(res, 200, { ok: true });
         } catch (error) {
           if (!isPreconditionFailed(error)) throw error;
+          console.warn('roster conditional write conflict', { method: req.method, attempt: tries + 1 });
           await retryDelay(tries);
         }
       }
