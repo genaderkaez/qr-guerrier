@@ -1,35 +1,25 @@
-# Guerrier · Alias de pago por evento
+# Guerrier · Nómina de pagos por evento
 
-Aplicación web para reducir demoras y errores al reunir alias de pago de trabajadores convocados para un evento.
+Aplicación web para que el encargado registre en un solo paso los datos de pago de cada trabajador convocado para un evento.
 
-## Flujo de uso
+## Uso
 
-1. El encargado abre `https://qr-guerrier.vercel.app/` e ingresa su clave privada.
-2. Verifica presencialmente el DNI de cada trabajador y lo escanea, o carga nombre y DNI manualmente.
-3. La aplicación agrega a la persona a la nómina y muestra un QR privado con su enlace personal de un solo uso, válido durante 12 horas. También permite copiar el enlace.
-4. El trabajador abre ese enlace y escribe nombre, DNI y alias. Solo se asocia el alias si los datos coinciden con la nómina del evento.
-5. Si los datos no coinciden, el envío queda en revisión. El encargado puede comprobar la identidad presencialmente y guardar el alias correcto.
-6. El encargado puede copiar cada alias, descargar un CSV compatible con Excel cuando todos terminaron de cargar y eliminar una persona si hubo un error. Al cerrar el evento, puede borrar la nómina y sus revisiones.
+1. El encargado ingresa con su clave privada.
+2. Carga nombre y apellido, DNI y alias que le entrega el trabajador.
+3. Guarda el formulario y la persona aparece directamente en la nómina.
+4. Puede copiar cada alias, descargar un CSV compatible con Excel, eliminar un registro equivocado o finalizar el evento y borrar la nómina.
 
-## Acceso y datos
+## Datos y acceso
 
-- La clave del encargado vive en `GUERRIER_ADMIN_KEY`, como variable sensible de producción en Vercel; no se guarda en el repositorio.
-- Nómina, documentos, alias y casos en revisión se guardan en un Vercel Blob privado asociado al proyecto. Las funciones del servidor son las únicas que leen o escriben esos datos.
-- Los endpoints de administración exigen la clave. Cada envío de trabajador exige un token aleatorio de un solo uso; el enlace general no habilita cargas.
-- El enlace personal es una autorización temporal: entregarlo únicamente a la persona verificada, en el momento.
-- Descargar el CSV crea una copia local. Guardarla y eliminarla de acuerdo con el proceso de la empresa.
-- “Finalizar evento” borra la nómina y las revisiones del evento activo. Descargar antes cualquier dato que la empresa necesite conservar.
-- El botón “Eliminar” quita a una persona, su alias, sus revisiones y su enlace personal. Requiere confirmación.
+- La clave del encargado vive en GUERRIER_ADMIN_KEY como variable sensible en Vercel.
+- Nombre, DNI y alias se guardan en un Vercel Blob privado. Solo las funciones autorizadas del servidor acceden a esos datos.
+- El DNI debe tener 7 u 8 números. El alias acepta letras, números, puntos, guiones y guiones bajos.
+- El sistema evita cargar dos veces el mismo DNI en el evento.
+- La descarga genera una copia CSV local. Guardarla y eliminarla de acuerdo con el proceso de la empresa.
+- El botón Eliminar quita a la persona de esta nómina y requiere confirmación. Finalizar evento borra la nómina completa.
 
-## DNI y alias
-
-La cámara intenta leer PDF417 o QR cuando el navegador y el dispositivo admiten esos formatos. Confirmar siempre nombre y DNI mirando el documento. Si falla, usar ingreso manual. Antes de depender del escaneo, probar los DNI que usa el equipo.
-
-La aplicación nunca pide claves bancarias, códigos de seguridad ni números completos de tarjeta. La lectura del alias organiza el dato para el proceso de pago; no realiza transferencias.
-
-La nómina ofrece copiar el alias para pegarlo en el flujo habitual de transferencia. No genera un link de transferencia de Mercado Pago a partir del alias.
+La aplicación no solicita claves bancarias ni realiza transferencias. El alias se copia para que el encargado lo use en el proceso habitual de pago.
 
 ## Publicación
 
-El repositorio está vinculado a Vercel. Cada cambio en `main` crea una nueva publicación; la carpeta estática publicada es `dist` y las funciones de servidor están en `api/`. El QR se genera en la propia aplicación, sin enviar el enlace a un servicio externo.
-
+El repositorio está vinculado a Vercel. Los cambios en main se publican automáticamente. La página estática está en dist y las funciones del servidor en api.
