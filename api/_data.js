@@ -11,7 +11,7 @@ export function json(res, status, body) {
 
 export function adminOk(req) {
   const expected = process.env.GUERRIER_ADMIN_KEY || '';
-  const got = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
+  const got = String(req.headers.authorization || '').replace(/^Bearer\\s+/i, '');
   return expected.length >= 20 && got.length === expected.length && timingSafeEqual(got, expected);
 }
 
@@ -22,7 +22,7 @@ function timingSafeEqual(a, b) {
 }
 
 export function normalizeName(value) {
-  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
+  return String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').trim().replace(/\\s+/g, ' ').toLowerCase();
 }
 
 export async function readState() {
@@ -30,7 +30,8 @@ export async function readState() {
     const file = await get(PATH, { access: 'private' });
     if (!file) return { state: structuredClone(EMPTY), etag: null };
     const state = JSON.parse(await new Response(file.stream).text());
-    return { state, etag: file.etag || null };
+    // Private Blob get() returns ETag in its metadata object.
+    return { state, etag: file.blob?.etag || file.etag || null };
   } catch (error) {
     if (error?.status === 404 || error?.statusCode === 404) return { state: structuredClone(EMPTY), etag: null };
     throw error;
@@ -60,4 +61,3 @@ export function publicRoster(state) {
 export function newToken() {
   return [...crypto.getRandomValues(new Uint8Array(24))].map(n => n.toString(16).padStart(2, '0')).join('');
 }
-
