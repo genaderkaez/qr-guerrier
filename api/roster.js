@@ -19,7 +19,7 @@ export default async function handler(req, res) {
       const { state } = await readState();
       return json(res, 200, {
         eventName: state.eventName || 'Evento activo',
-        roster: (state.roster || []).map(({ id, name, dni, alias }) => ({ id, name, dni, alias })),
+        roster: (state.roster || []).map(({ id, name, dni, alias, paid, paidAt }) => ({ id, name, dni, alias, paid: Boolean(paid), paidAt: paidAt || null })),
         updatedAt: state.updatedAt || null,
       });
     }
@@ -38,18 +38,40 @@ export default async function handler(req, res) {
           return json(res, 409, { error: 'Ese DNI ya está cargado para este evento. Revisá la nómina antes de volver a cargarlo.' });
         }
         const now = new Date().toISOString();
-        const person = { id: crypto.randomUUID(), name: cleanName, dni: doc, alias: cleanAlias, status: 'recibido', createdAt: now };
+        const person = { id: crypto.randomUUID(), name: cleanName, dni: doc, alias: cleanAlias, paid: false, paidAt: null, status: 'recibido', createdAt: now };
         state.roster.push(person);
         state.reviews = [];
         try {
           await writeState(state, etag);
-          return json(res, 201, { ok: true, message: 'Trabajador guardado en la nómina.', person: { id: person.id, name: person.name, dni: person.dni, alias: person.alias } });
+          return json(res, 201, { ok: true, message: 'Trabajador guardado en la nómina.', person: { id: person.id, name: person.name, dni: person.dni, alias: person.alias, paid: false, paidAt: null } });
         } catch (error) {
           if (!isPreconditionFailed(error)) throw error;
           await retryDelay(tries);
         }
       }
       return json(res, 409, { error: 'La nómina cambió al mismo tiempo. Actualizá e intentá de nuevo.' });
+    }
+    if (req.method === 'PATCH') {
+      const personId = String(req.body?.personId || '');
+      const paid = req.body?.paid;
+      if (!personId || typeof paid !== 'boolean') {
+        return json(res, 400, { error: 'No se pudo actualizar el estado de pago.' });
+      }
+      for (let tries = 0; tries < 6; tries++) {
+        const { state, etag } = await readState();
+        const person = (state.roster || []).find(item => item.id === personId);
+        if (!person) return json(res, 404, { error: 'La persona ya no está en esta nómina.' });
+        person.paid = paid;
+        person.paidAt = paid ? (person.paidAt || new Date().toISOString()) : null;
+        try {
+          await writeState(state, etag);
+          return json(res, 200, { ok: true, personId, paid: person.paid, paidAt: person.paidAt });
+        } catch (error) {
+          if (!isPreconditionFailed(error)) throw error;
+          await retryDelay(tries);
+        }
+      }
+      return json(res, 409, { error: 'No se pudo actualizar el pago porque hubo cambios simultáneos. Actualizá e intentá de nuevo.' });
     }
     if (req.method === 'DELETE') {
       if (req.body?.personId) {
