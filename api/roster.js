@@ -8,7 +8,26 @@ export default async function handler(req, res) {
       return json(res, 200, state);
     }
     if (req.method === 'POST') {
-      const { name, dni } = req.body || {};
+      const { name, dni, action, personId, alias } = req.body || {};
+      if (action === 'resolve-review') {
+        const cleanAlias = String(alias || '').trim().toLowerCase();
+        if (!/^[a-z0-9._-]{6,30}$/.test(cleanAlias)) return json(res, 400, { error: 'Revisá el formato del alias.' });
+        for (let tries = 0; tries < 3; tries++) {
+          const { state, etag } = await readState();
+          const person = state.roster.find(p => p.id === String(personId || '') && p.status === 'revision');
+          if (!person) return json(res, 404, { error: 'El caso ya no está pendiente de revisión.' });
+          person.alias = cleanAlias;
+          person.status = 'recibido';
+          person.resolvedAt = new Date().toISOString();
+          const review = state.reviews.find(r => r.personId === person.id && !r.resolvedAt);
+          if (review) { review.resolvedAt = person.resolvedAt; review.status = 'resuelto por encargado'; }
+          try {
+            await writeState(state, etag);
+            return json(res, 200, { ok: true, message: 'Alias corregido y guardado por el encargado.' });
+          } catch (e) { if (e?.name !== 'BlobPreconditionFailedError' && e?.status !== 412) throw e; }
+        }
+        return json(res, 409, { error: 'La nómina cambió al mismo tiempo. Actualizá e intentá de nuevo.' });
+      }
       const doc = String(dni || '').replace(/\D/g, '');
       const cleanName = String(name || '').trim().replace(/\s+/g, ' ');
       if (!/^[0-9]{7,8}$/.test(doc) || cleanName.length < 3 || cleanName.length > 70) return json(res, 400, { error: 'Revisá nombre y DNI.' });
