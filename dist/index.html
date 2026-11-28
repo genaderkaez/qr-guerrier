@@ -50,6 +50,11 @@ th{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#97a79e}
 .info{background:#0d211a;border:1px solid #244a3b;border-radius:9px;padding:13px 15px;font-size:13px;margin:14px 0;color:#c0d0c6}
 .warn{background:#251f0c;color:#f2dc8a;border-color:#51451a}
 .empty{text-align:center;padding:26px;color:#9baaa1}
+.pay-state{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:800;letter-spacing:.3px}
+.pay-state.pending{background:#29220e;color:#f2d45d;border:1px solid #5a4b1b}
+.pay-state.paid{background:#0d2a22;color:#73dfb1;border:1px solid #24634d}
+.payment-button{margin-left:7px;padding:7px 10px;font-size:12px}
+.payment-button.undo{color:#c4d0c9}
 .login{max-width:470px;margin:7vh auto}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#123b2d;color:#fff;padding:12px 18px;border:1px solid #2c7255;border-radius:9px;max-width:92vw;z-index:5;font-size:14px;box-shadow:0 10px 28px #0008}
 footer{text-align:center;color:#77877d;padding:10px 20px 28px;font-size:11px;letter-spacing:.7px}
@@ -95,7 +100,7 @@ footer{text-align:center;color:#77877d;padding:10px 20px 28px;font-size:11px;let
 
   <div class="card">
     <div class="head">
-      <div><h2>Trabajadores cargados</h2><p class="hint">Copiá el alias desde la tabla y descargá una copia para Excel cuando la necesites.</p></div>
+      <div><h2>Trabajadores cargados</h2><p class="hint">Marcá cada transferencia cuando esté hecha. Es una confirmación manual; no verifica el pago automáticamente.</p><p class="hint">Copiá el alias desde la tabla y descargá una copia para Excel cuando la necesites.</p></div>
       <button id="export">Descargar para Excel</button>
     </div>
     <div id="stats" class="stats"></div>
@@ -116,10 +121,10 @@ function normalizeDoc(value){return String(value||'').replace(/[^0-9]/g,'')}
 async function api(path,options={}){const response=await fetch(path,{...options,headers:{'Content-Type':'application/json',...(adminKey?{Authorization:'Bearer '+adminKey}:{}),...(options.headers||{})},cache:'no-store'});let body={};try{body=await response.json()}catch{}if(!response.ok)throw new Error(body.error||'Ocurrió un error.');return body}
 function show(section){$('login').classList.toggle('hidden',section!=='login');$('admin').classList.toggle('hidden',section!=='admin')}
 function render(data){
-  const list=data.roster||[];
-  $('stats').innerHTML='<div class="stat"><b>'+list.length+'</b> en nómina</div><div class="stat"><b>'+list.filter(person=>person.alias).length+'</b> alias cargados</div>';
+  const list=data.roster||[],paidCount=list.filter(person=>person.paid).length;
+  $('stats').innerHTML='<div class="stat"><b>'+list.length+'</b> en nómina</div><div class="stat"><b>'+paidCount+'</b> pagos confirmados</div><div class="stat"><b>'+(list.length-paidCount)+'</b> pendientes</div>';
   $('roster').innerHTML=list.length
-    ?'<table><thead><tr><th>Nombre y apellido</th><th>DNI</th><th>Alias</th><th></th></tr></thead><tbody>'+list.map(person=>'<tr><td>'+esc(person.name)+'</td><td>'+esc(person.dni)+'</td><td>'+esc(person.alias||'—')+(person.alias?' <button data-copy-alias="'+esc(person.alias)+'">Copiar alias</button>':'')+'</td><td><button class="danger" data-delete="'+esc(person.id)+'" data-name="'+esc(person.name)+'">Eliminar</button></td></tr>').join('')+'</tbody></table>'
+    ?'<table><thead><tr><th>Nombre y apellido</th><th>DNI</th><th>Alias</th><th>Pago</th><th></th></tr></thead><tbody>'+list.map(person=>'<tr><td>'+esc(person.name)+'</td><td>'+esc(person.dni)+'</td><td>'+esc(person.alias||'—')+(person.alias?' <button data-copy-alias="'+esc(person.alias)+'">Copiar alias</button>':'')+'</td><td><span class="pay-state '+(person.paid?'paid':'pending')+'">'+(person.paid?'Pagado':'Pendiente')+'</span>'+(person.paid&&person.paidAt?'<div class="hint">'+esc(new Date(person.paidAt).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}))+'</div>':'')+' <button class="payment-button '+(person.paid?'undo':'primary')+'" data-payment="'+esc(person.id)+'" data-paid="'+(person.paid?'true':'false')+'">'+(person.paid?'Deshacer':'Marcar pagado')+'</button></td><td><button class="danger" data-delete="'+esc(person.id)+'" data-name="'+esc(person.name)+'">Eliminar</button></td></tr>').join('')+'</tbody></table>'
     :'<div class="empty">Todavía no hay trabajadores en la nómina de este evento.</div>';
 }
 async function loadRoster(){try{const data=await api('/api/roster');render(data);show('admin');$('login-error').textContent=''}catch(error){if(error.message.includes('clave')){adminKey='';sessionStorage.removeItem(KEY);show('login');$('login-error').textContent=error.message}else say(error.message)}}
@@ -135,6 +140,16 @@ $('worker-form').onsubmit=async event=>{
   finally{button.disabled=false;button.textContent='Guardar en la nómina'}
 };
 $('roster').onclick=async event=>{
+  const paymentButton=event.target.closest('[data-payment]');
+  if(paymentButton){
+    const paid=paymentButton.dataset.paid!=='true';
+    paymentButton.disabled=true;paymentButton.textContent='Guardando…';
+    try{
+      await api('/api/roster',{method:'PATCH',body:JSON.stringify({personId:paymentButton.dataset.payment,paid})});
+      await loadRoster();say(paid?'Pago marcado como realizado.':'Marca de pago quitada.');
+    }catch(error){paymentButton.disabled=false;paymentButton.textContent=paymentButton.dataset.paid==='true'?'Deshacer':'Marcar pagado';say(error.message)}
+    return;
+  }
   const deleteButton=event.target.closest('[data-delete]');
   if(deleteButton){
     if(!confirm('¿Eliminar a '+deleteButton.dataset.name+' de la nómina? Se borrarán sus datos de este evento. Esta acción no se puede deshacer.'))return;
@@ -148,7 +163,7 @@ $('roster').onclick=async event=>{
 };
 $('export').onclick=async()=>{
   try{
-    const data=await api('/api/roster'),rows=[['Nombre y apellido','DNI','Alias'],...data.roster.map(person=>[person.name,person.dni,person.alias||''])];
+    const data=await api('/api/roster'),rows=[['Nombre y apellido','DNI','Alias','Estado de pago','Fecha de pago'],...data.roster.map(person=>[person.name,person.dni,person.alias||'',person.paid?'Pagado':'Pendiente',person.paidAt?new Date(person.paidAt).toLocaleString('es-AR'):''])];
     const csv='\uFEFF'+rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
     const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
     link.href=url;link.download='guerrier-nomina-evento.csv';link.click();URL.revokeObjectURL(url);say('Archivo para Excel descargado.');
