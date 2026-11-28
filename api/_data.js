@@ -1,4 +1,4 @@
-import { get, head, put } from '@vercel/blob';
+import { get, put } from '@vercel/blob';
 
 const PATH = 'guerrier/current-event.json';
 const EMPTY = { eventName: 'Evento activo', roster: [], reviews: [], updatedAt: null };
@@ -23,32 +23,18 @@ function timingSafeEqual(a, b) {
 
 export async function readState() {
   for (let attempt = 0; attempt < 6; attempt++) {
-    let metadata;
     try {
-      metadata = await head(PATH, { access: 'private' });
+      const file = await get(PATH, { access: 'private', useCache: false });
+      if (!file) return { state: structuredClone(EMPTY), etag: null };
+      const state = JSON.parse(await new Response(file.stream).text());
+      return { state, etag: file.blob?.etag || file.etag || null };
     } catch (error) {
       if (error?.status === 404 || error?.statusCode === 404) {
         return { state: structuredClone(EMPTY), etag: null };
       }
       throw error;
     }
-
-    try {
-      const file = await get(PATH, { access: 'private', useCache: false });
-      if (!file) continue;
-      const fileEtag = file.blob?.etag || file.etag || null;
-      if (!fileEtag || fileEtag !== metadata.etag) {
-        await new Promise(resolve => setTimeout(resolve, 75 * (attempt + 1)));
-        continue;
-      }
-      const state = JSON.parse(await new Response(file.stream).text());
-      return { state, etag: metadata.etag };
-    } catch (error) {
-      if (error?.status === 404 || error?.statusCode === 404) continue;
-      throw error;
-    }
   }
-  throw new Error('No se pudo obtener una versión consistente de la nómina.');
 }
 
 export async function writeState(state, etag) {
