@@ -21,16 +21,11 @@ function timingSafeEqual(a, b) {
   return diff === 0;
 }
 
-export function normalizeName(value) {
-  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toLowerCase();
-}
-
 export async function readState() {
   try {
     const file = await get(PATH, { access: 'private', useCache: false });
     if (!file) return { state: structuredClone(EMPTY), etag: null };
     const state = JSON.parse(await new Response(file.stream).text());
-    // Private Blob get() returns ETag in its metadata object.
     return { state, etag: file.blob?.etag || file.etag || null };
   } catch (error) {
     if (error?.status === 404 || error?.statusCode === 404) return { state: structuredClone(EMPTY), etag: null };
@@ -47,17 +42,4 @@ export async function writeState(state, etag) {
     contentType: 'application/json; charset=utf-8',
     cacheControlMaxAge: 60,
   });
-}
-
-export function publicRoster(state) {
-  return {
-    eventName: state.eventName,
-    roster: state.roster.map(({ inviteToken, ...person }) => person),
-    reviews: state.reviews,
-    updatedAt: state.updatedAt,
-  };
-}
-
-export function newToken() {
-  return [...crypto.getRandomValues(new Uint8Array(24))].map(n => n.toString(16).padStart(2, '0')).join('');
 }
