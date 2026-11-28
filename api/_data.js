@@ -27,7 +27,7 @@ export function normalizeName(value) {
 
 export async function readState() {
   try {
-    const file = await get(PATH, { access: 'private' });
+    const file = await get(PATH, { access: 'private', useCache: false });
     if (!file) return { state: structuredClone(EMPTY), etag: null };
     const state = JSON.parse(await new Response(file.stream).text());
     // Private Blob get() returns ETag in its metadata object.
